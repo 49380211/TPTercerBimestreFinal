@@ -7,8 +7,8 @@ using UnityEngine.UI;
 public class AgentScript : MonoBehaviour
 {
     public Transform[] patrolPoints;
-    public float arrivalDistance = 1f;
-    public float visionRange = 10f;
+    public float distanciaParaPerder = 1f;
+    private float visionRango = 7.5f;
     public float tiempoParaPerder = 2f; 
     public Transform rayOrigin;      
     public Animator anim;
@@ -46,7 +46,7 @@ public class AgentScript : MonoBehaviour
 
     void Patrol()
     {
-        if (!agent.pathPending && agent.remainingDistance < arrivalDistance)
+        if (!agent.pathPending && agent.remainingDistance < distanciaParaPerder)
         {
             currentPatrolIndex = (currentPatrolIndex + 1) % patrolPoints.Length;
             GoToNextPatrolPoint();
@@ -63,8 +63,7 @@ public class AgentScript : MonoBehaviour
     {
         RaycastHit hit;
         Vector3 dir = (player.position - rayOrigin.position).normalized;
-
-        if (Physics.Raycast(rayOrigin.position, dir, out hit, visionRange))
+        if (Physics.Raycast(rayOrigin.position, dir, out hit, visionRango))
         {
             if (hit.collider.gameObject.name.Contains("Player"))
             {
@@ -84,7 +83,7 @@ public class AgentScript : MonoBehaviour
         RaycastHit hit;
         Vector3 dir = (player.position - rayOrigin.position).normalized;
 
-        if (Physics.Raycast(rayOrigin.position, dir, out hit, visionRange))
+        if (Physics.Raycast(rayOrigin.position, dir, out hit, visionRango))
         {
             if (hit.collider.gameObject.name.Contains("Player"))
             {
